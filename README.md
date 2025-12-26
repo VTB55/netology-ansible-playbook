@@ -1,14 +1,9 @@
 # Ansible Playbook for Netology Homework
 
-Playbook for installing ClickHouse, Vector and Lighthouse.
+## Выполненные задачи
 
-## Requirements
+Playbook репозиторий: https://github.com/VTB55/netology-ansible-playbook
 
-- Ansible 2.9+
-- Ubuntu/Debian
+vector-role: https://github.com/VTB55/vector-role (тег 1.0.0)
 
-## Installation
-
-1. Install roles:
-   ```bash
-   ansible-galaxy install -r requirements.yml -p roles/
+lighthouse-role: https://github.com/VTB55/lighthouse-role (тег 1.0.0)
