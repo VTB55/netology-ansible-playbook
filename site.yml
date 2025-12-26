@@ -1,0 +1,22 @@
+# site.yml
+---
+- name: Install ClickHouse
+  hosts: clickhouse_servers
+  become: yes  # ← ДОБАВЬТЕ ЗДЕСЬ
+  roles:
+    - clickhouse
+  tags: clickhouse
+
+- name: Install Vector
+  hosts: vector_servers
+  become: yes  # ← И ЗДЕСЬ
+  roles:
+    - vector
+  tags: vector
+
+- name: Install Lighthouse
+  hosts: lighthouse_servers
+  become: yes  # ← И ЗДЕСЬ
+  roles:
+    - lighthouse
+  tags: lighthouse

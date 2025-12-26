@@ -1,0 +1,15 @@
+---
+- hosts: localhost
+  connection: local
+  become: yes
+  
+  pre_tasks:
+    - name: Set variables for test
+      set_fact:
+        lighthouse_install_dir: "/opt/lighthouse"
+        lighthouse_user: "www-data"
+        lighthouse_group: "www-data"
+        nginx_conf_path: "/tmp/test-lighthouse.conf"
+  
+  roles:
+    - .

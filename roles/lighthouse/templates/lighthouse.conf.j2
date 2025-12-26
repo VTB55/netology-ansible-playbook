@@ -1,0 +1,14 @@
+server {
+    listen 80;
+    server_name _;
+    root {{ lighthouse_install_dir }};
+    
+    location / {
+        try_files $uri $uri/ =404;
+    }
+    
+    location /reports {
+        alias {{ lighthouse_install_dir }};
+        index index.html;
+    }
+}

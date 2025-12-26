@@ -1,0 +1,23 @@
+---
+- hosts: localhost
+  connection: local
+  
+  tasks:
+    - name: Test template rendering
+      template:
+        src: "lighthouse.conf.j2"
+        dest: "/tmp/test-rendered.conf"
+      vars:
+        lighthouse_install_dir: "/opt/lighthouse"
+    
+    - name: Show rendered template
+      debug:
+        msg: "Template rendered successfully. Check /tmp/test-rendered.conf"
+    
+    - name: Display template content
+      command: cat /tmp/test-rendered.conf
+      register: template_output
+      
+    - name: Show template
+      debug:
+        var: template_output.stdout

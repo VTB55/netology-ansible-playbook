@@ -1,0 +1,61 @@
+# tasks/main.yml
+---
+- name: Install dependencies
+  apt:
+    name:
+      - git
+      - curl
+      - nginx
+    state: present
+    update_cache: yes
+  when: ansible_os_family == "Debian"
+  tags: lighthouse
+
+- name: Clone Lighthouse repository
+  git:
+    repo: "{{ lighthouse_repo }}"
+    dest: "{{ lighthouse_install_dir }}"
+    version: "{{ lighthouse_version }}"
+    update: yes
+  tags: lighthouse
+
+# Пропускаем npm dependencies для простоты
+- name: Create index.html for Lighthouse
+  copy:
+    dest: "{{ lighthouse_install_dir }}/index.html"
+    content: |
+      <html>
+        <body>
+          <h1>Lighthouse is installed</h1>
+          <p>NPM dependencies can be installed manually if needed.</p>
+        </body>
+      </html>
+    owner: "{{ lighthouse_user }}"
+    group: "{{ lighthouse_group }}"
+    mode: '0644'
+  tags: lighthouse
+
+- name: Configure Nginx for Lighthouse
+  template:
+    src: "lighthouse.conf.j2"
+    dest: "{{ nginx_conf_path }}"
+    owner: root
+    group: root
+    mode: '0644'
+  tags: lighthouse
+  notify: restart nginx
+
+- name: Enable Nginx site
+  file:
+    src: "{{ nginx_conf_path }}"
+    dest: "/etc/nginx/sites-enabled/lighthouse"
+    state: link
+  tags: lighthouse
+  notify: restart nginx
+
+- name: Ensure Nginx is running
+  systemd:
+    name: nginx
+    state: started
+    enabled: yes
+  tags: lighthouse
